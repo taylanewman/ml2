@@ -3,3 +3,5 @@ ML2 team site (built from Corner)
 2026-12-24  ML2 black & white theme with logo; separate browser storage from Corner
 2026-12-24  ML2 black & white theme with logo; separate browser storage from Corner
 2026-12-24  Same code as Corner (ML2 theme everywhere)
+2026-12-24  ML2 theme: smaller logo, more space, name as a label
+2026-12-24  ML2 theme: smaller logo, more space, name as a label
