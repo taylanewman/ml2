@@ -23,6 +23,25 @@
 (function () {
   'use strict';
 
+  /* Corner lives on the same web address (taylanewman.github.io), so browser storage is shared between the two sites.
+     Give this site's app settings and safety copies (pm-…) their own names, so the two never mix. */
+  (function () {
+    var P = Storage.prototype, g = P.getItem, s = P.setItem, r = P.removeItem, k = P.key;
+    function nm(st, x) { x = String(x); return st === window.localStorage && /^pm-/.test(x) ? 'ml2:' + x : x; }
+    try {
+      var ls = window.localStorage;
+      /* first time: whatever this site already saved under the shared names moves to its own names */
+      if (!g.call(ls, 'ml2-lsmoved')) {
+        var ks = []; for (var i = 0; i < ls.length; i++) { var x = k.call(ls, i); if (/^pm-/.test(x)) ks.push(x); }
+        ks.forEach(function (x) { if (g.call(ls, 'ml2:' + x) === null) s.call(ls, 'ml2:' + x, g.call(ls, x)); r.call(ls, x); });
+        s.call(ls, 'ml2-lsmoved', '1');
+      }
+      P.getItem = function (x) { return g.call(this, nm(this, x)); };
+      P.setItem = function (x, v) { return s.call(this, nm(this, x), v); };
+      P.removeItem = function (x) { return r.call(this, nm(this, x)); };
+    } catch (e) {}
+  })();
+
   var TABLE = 'ml2_docs', MEMBERS = 'ml2_members', REQUESTS = 'ml2_requests';
   var META = '__team_meta';
   var KDF_ITER = 600000;
