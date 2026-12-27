@@ -10,3 +10,4 @@ ML2 team site (built from Corner)
 2026-12-27  Calendar: drag to another month
 2026-12-27  Calendar: drag strips to change month
 2026-12-27  Calendar drag: scroll first, then change month
+2026-12-27  Calendar: stay in place after a drop
